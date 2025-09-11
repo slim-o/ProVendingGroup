@@ -112,7 +112,55 @@ export default function AdminDashboard() {
     setAuthToken(token);
     setShowLogin(false);
   };
-  
+
+  // Always call hooks at the top level - never conditionally
+  const waitlistQuery = useQuery({
+    queryKey: ["/api/waitlist", refreshKey],
+    queryFn: async () => {
+      const response = await fetch("/api/waitlist", {
+        headers: {
+          'Authorization': `Bearer ${authToken}`
+        }
+      });
+      if (!response.ok) {
+        if (response.status === 401) {
+          setShowLogin(true);
+          localStorage.removeItem('adminToken');
+        }
+        throw new Error("Failed to fetch waitlist submissions");
+      }
+      const data = await response.json();
+      return data.submissions as WaitlistSubmission[];
+    },
+    enabled: !showLogin && !!authToken,
+  });
+
+  const contactQuery = useQuery({
+    queryKey: ["/api/contact", refreshKey],
+    queryFn: async () => {
+      const response = await fetch("/api/contact", {
+        headers: {
+          'Authorization': `Bearer ${authToken}`
+        }
+      });
+      if (!response.ok) {
+        if (response.status === 401) {
+          setShowLogin(true);
+          localStorage.removeItem('adminToken');
+        }
+        throw new Error("Failed to fetch contact submissions");
+      }
+      const data = await response.json();
+      return data.submissions as ContactSubmission[];
+    },
+    enabled: !showLogin && !!authToken,
+  });
+
+  const refresh = () => {
+    setRefreshKey(prev => prev + 1);
+  };
+
+  // Show login form if not authenticated
   if (showLogin) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -139,50 +187,6 @@ export default function AdminDashboard() {
       </div>
     );
   }
-
-  const waitlistQuery = useQuery({
-    queryKey: ["/api/waitlist", refreshKey],
-    queryFn: async () => {
-      const response = await fetch("/api/waitlist", {
-        headers: {
-          'Authorization': `Bearer ${authToken}`
-        }
-      });
-      if (!response.ok) {
-        if (response.status === 401) {
-          setShowLogin(true);
-          localStorage.removeItem('adminToken');
-        }
-        throw new Error("Failed to fetch waitlist submissions");
-      }
-      const data = await response.json();
-      return data.submissions as WaitlistSubmission[];
-    },
-  });
-
-  const contactQuery = useQuery({
-    queryKey: ["/api/contact", refreshKey],
-    queryFn: async () => {
-      const response = await fetch("/api/contact", {
-        headers: {
-          'Authorization': `Bearer ${authToken}`
-        }
-      });
-      if (!response.ok) {
-        if (response.status === 401) {
-          setShowLogin(true);
-          localStorage.removeItem('adminToken');
-        }
-        throw new Error("Failed to fetch contact submissions");
-      }
-      const data = await response.json();
-      return data.submissions as ContactSubmission[];
-    },
-  });
-
-  const refresh = () => {
-    setRefreshKey(prev => prev + 1);
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
