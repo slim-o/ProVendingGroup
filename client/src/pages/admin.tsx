@@ -104,12 +104,57 @@ function ContactCard({ submission }: { submission: ContactSubmission }) {
 
 export default function AdminDashboard() {
   const [refreshKey, setRefreshKey] = useState(0);
+  const [authToken, setAuthToken] = useState(localStorage.getItem('adminToken') || '');
+  const [showLogin, setShowLogin] = useState(!authToken);
+  
+  const handleLogin = (token: string) => {
+    localStorage.setItem('adminToken', token);
+    setAuthToken(token);
+    setShowLogin(false);
+  };
+  
+  if (showLogin) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow">
+          <h2 className="text-2xl font-bold text-center">Admin Login</h2>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target as HTMLFormElement);
+            const token = formData.get('token') as string;
+            handleLogin(token);
+          }}>
+            <input
+              name="token"
+              type="password"
+              placeholder="Admin Token"
+              className="w-full px-3 py-2 border rounded"
+              required
+            />
+            <button type="submit" className="w-full mt-4 px-4 py-2 bg-blue-600 text-white rounded">
+              Login
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   const waitlistQuery = useQuery({
     queryKey: ["/api/waitlist", refreshKey],
     queryFn: async () => {
-      const response = await fetch("/api/waitlist");
-      if (!response.ok) throw new Error("Failed to fetch waitlist submissions");
+      const response = await fetch("/api/waitlist", {
+        headers: {
+          'Authorization': `Bearer ${authToken}`
+        }
+      });
+      if (!response.ok) {
+        if (response.status === 401) {
+          setShowLogin(true);
+          localStorage.removeItem('adminToken');
+        }
+        throw new Error("Failed to fetch waitlist submissions");
+      }
       const data = await response.json();
       return data.submissions as WaitlistSubmission[];
     },
@@ -118,8 +163,18 @@ export default function AdminDashboard() {
   const contactQuery = useQuery({
     queryKey: ["/api/contact", refreshKey],
     queryFn: async () => {
-      const response = await fetch("/api/contact");
-      if (!response.ok) throw new Error("Failed to fetch contact submissions");
+      const response = await fetch("/api/contact", {
+        headers: {
+          'Authorization': `Bearer ${authToken}`
+        }
+      });
+      if (!response.ok) {
+        if (response.status === 401) {
+          setShowLogin(true);
+          localStorage.removeItem('adminToken');
+        }
+        throw new Error("Failed to fetch contact submissions");
+      }
       const data = await response.json();
       return data.submissions as ContactSubmission[];
     },

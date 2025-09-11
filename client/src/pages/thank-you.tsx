@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import { OptimizedImage } from "@/components/optimized-image";
 
 export default function ThankYou() {
   const [, setLocation] = useLocation();
@@ -55,11 +56,14 @@ export default function ThankYou() {
 
           {/* Hero image */}
           <div className="mt-6 mx-auto max-w-xl aspect-[16/9] rounded-3xl overflow-hidden border border-blue-100 shadow-sm">
-            <img 
+            <OptimizedImage 
               loading="lazy" 
               src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?auto=format&fit=crop&w=1920&q=60" 
               alt="Vending machine being delivered into a bright, modern indoor space" 
               className="w-full h-full object-cover" 
+              width={800}
+              height={450}
+              quality={75}
             />
           </div>
         </div>

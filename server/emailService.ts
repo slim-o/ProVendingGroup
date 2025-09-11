@@ -50,8 +50,8 @@ export async function sendWaitlistNotification(submission: {
   location?: string | null;
   message?: string | null;
 }): Promise<boolean> {
-  const adminEmail = 'contact@provendinggroup.com';
-  const fromEmail = 'notifications@provendinggroup.com';
+  const adminEmail = process.env.ADMIN_EMAIL || 'contact@provendinggroup.com';
+  const fromEmail = process.env.SENDGRID_FROM_EMAIL || 'notifications@provendinggroup.com';
   
   const emailText = `
 New Waitlist Signup:
@@ -95,8 +95,8 @@ export async function sendContactNotification(submission: {
   message: string;
   callback?: boolean | null;
 }): Promise<boolean> {
-  const adminEmail = 'contact@provendinggroup.com';
-  const fromEmail = 'notifications@provendinggroup.com';
+  const adminEmail = process.env.ADMIN_EMAIL || 'contact@provendinggroup.com';
+  const fromEmail = process.env.SENDGRID_FROM_EMAIL || 'notifications@provendinggroup.com';
   
   const emailText = `
 New Contact Form Submission:

@@ -1,3 +1,5 @@
+import { OptimizedImage } from "./optimized-image";
+
 export default function About() {
   const scrollToWaitlist = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -47,12 +49,15 @@ export default function About() {
         </div>
         <div className="relative">
           <div className="aspect-video rounded-3xl overflow-hidden border border-blue-100 shadow-lg relative">
-            <img
+            <OptimizedImage
               loading="lazy"
               src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
               alt="Modern office break room with smart vending solutions"
               className="w-full h-full object-cover"
               style={{ objectPosition: 'center 40%' }}
+              width={800}
+              height={450}
+              quality={80}
               data-testid="img-about-showcase"
             />
           </div>

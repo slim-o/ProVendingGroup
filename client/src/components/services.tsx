@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { OptimizedImage } from "./optimized-image";
 
 function ServiceCard({ title, bullets, onHover, onLeave }: {
   title: string;
@@ -42,12 +43,15 @@ export default function Services() {
     <section id="services" className="relative py-16 md:py-24 bg-blue-50 scroll-mt-20">
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         {serviceImages.map((src, i) => (
-          <img 
+          <OptimizedImage 
             key={i} 
             src={src} 
             alt="" 
             loading="lazy" 
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 kenburns ${i === serviceBgIdx ? "opacity-25" : "opacity-0"}`}
+            width={1920}
+            height={1080}
+            quality={60}
           />
         ))}
         <div className="absolute inset-0 bg-white/75 md:bg-white/60" />

@@ -5,6 +5,18 @@ import { insertWaitlistSubmissionSchema, insertContactSubmissionSchema } from "@
 import { sendWaitlistNotification, sendContactNotification } from "./emailService";
 import { z } from "zod";
 
+// Simple admin authentication middleware
+function requireAdminAuth(req: any, res: any, next: any) {
+  const authHeader = req.headers.authorization;
+  const adminToken = process.env.ADMIN_TOKEN || 'admin123';
+  
+  if (!authHeader || authHeader !== `Bearer ${adminToken}`) {
+    return res.status(401).json({ success: false, message: 'Unauthorized' });
+  }
+  
+  next();
+}
+
 export async function registerRoutes(app: Express): Promise<Server> {
   // Waitlist submission endpoint
   app.post("/api/waitlist", async (req, res) => {
@@ -81,7 +93,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get waitlist submissions (for admin purposes)
-  app.get("/api/waitlist", async (req, res) => {
+  app.get("/api/waitlist", requireAdminAuth, async (req, res) => {
     try {
       const submissions = await storage.getWaitlistSubmissions();
       res.json({ success: true, submissions });
@@ -95,7 +107,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Get contact submissions (for admin purposes)
-  app.get("/api/contact", async (req, res) => {
+  app.get("/api/contact", requireAdminAuth, async (req, res) => {
     try {
       const submissions = await storage.getContactSubmissions();
       res.json({ success: true, submissions });

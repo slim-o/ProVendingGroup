@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { OptimizedImage } from "./optimized-image";
 
 export default function Hero() {
   const videos = useMemo(
@@ -56,11 +57,14 @@ export default function Hero() {
       <div className="relative w-full h-[60vh] sm:h-[68vh] md:h-[80vh] overflow-hidden bg-blue-950">
         {videos.map((v, i) => (
           <div key={v.key} className={`absolute inset-0 transition-opacity duration-700 ${i === idx ? "opacity-100" : "opacity-0"}`}>
-            <img 
+            <OptimizedImage 
               className="w-full h-full object-cover kenburns" 
               src={v.src} 
               alt={`${v.title} - ${v.subtitle}`}
               loading={i === 0 ? "eager" : "lazy"}
+              width={1920}
+              height={1080}
+              quality={85}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-900/30 to-blue-900/10" />
           </div>
