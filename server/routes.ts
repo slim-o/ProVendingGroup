@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertWaitlistSubmissionSchema, insertContactSubmissionSchema } from "@shared/schema";
+import { sendWaitlistNotification, sendContactNotification } from "./emailService";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -10,6 +11,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertWaitlistSubmissionSchema.parse(req.body);
       const submission = await storage.createWaitlistSubmission(validatedData);
+      
+      // Send email notification (non-blocking)
+      sendWaitlistNotification(submission).catch(error => {
+        console.error('Failed to send waitlist notification:', error);
+      });
       
       // Generate referral code
       const referralCode = generateReferralCode(validatedData.email || validatedData.name);
@@ -42,6 +48,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertContactSubmissionSchema.parse(req.body);
       const submission = await storage.createContactSubmission(validatedData);
+      
+      // Send email notification (non-blocking)
+      sendContactNotification(submission).catch(error => {
+        console.error('Failed to send contact notification:', error);
+      });
       
       // Generate referral code
       const referralCode = generateReferralCode(validatedData.email || validatedData.name);

@@ -23,6 +23,9 @@ export class MemStorage implements IStorage {
       ...submission,
       id,
       createdAt: new Date(),
+      location: submission.location || null,
+      company: submission.company || null,
+      message: submission.message || null,
     };
     this.waitlistSubmissions.set(id, newSubmission);
     return newSubmission;
@@ -34,6 +37,10 @@ export class MemStorage implements IStorage {
       ...submission,
       id,
       createdAt: new Date(),
+      location: submission.location || null,
+      company: submission.company || null,
+      phone: submission.phone || null,
+      callback: submission.callback || false,
     };
     this.contactSubmissions.set(id, newSubmission);
     return newSubmission;
