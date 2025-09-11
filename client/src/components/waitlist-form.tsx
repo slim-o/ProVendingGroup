@@ -6,6 +6,7 @@ import { z } from "zod";
 import { useLocation } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import analytics from "@/lib/analytics";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,6 +44,12 @@ export default function WaitlistForm() {
       return response.json();
     },
     onSuccess: (data) => {
+      analytics.trackFormSubmission('waitlist', true, {
+        hasCompany: !!form.getValues('company'),
+        hasLocation: !!form.getValues('location'),
+        hasMessage: !!form.getValues('message'),
+      });
+      
       if (data.referralCode) {
         localStorage.setItem("pvgReferralCode", data.referralCode);
         setLocation(`/thank-you?code=${encodeURIComponent(data.referralCode)}`);
@@ -55,6 +62,10 @@ export default function WaitlistForm() {
       queryClient.invalidateQueries({ queryKey: ["/api/waitlist"] });
     },
     onError: (error: any) => {
+      analytics.trackFormSubmission('waitlist', false, {
+        error: error.message
+      });
+      
       toast({
         title: "Error",
         description: error.message || "Failed to join waitlist. Please try again.",

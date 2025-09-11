@@ -6,6 +6,7 @@ import { z } from "zod";
 import { useLocation } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import analytics from "@/lib/analytics";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -48,6 +49,13 @@ export default function ContactForm() {
       return response.json();
     },
     onSuccess: (data) => {
+      analytics.trackFormSubmission('contact', true, {
+        hasPhone: !!form.getValues('phone'),
+        hasCompany: !!form.getValues('company'),
+        hasLocation: !!form.getValues('location'),
+        callbackRequested: !!form.getValues('callback'),
+      });
+      
       if (data.referralCode) {
         localStorage.setItem("pvgReferralCode", data.referralCode);
         setLocation(`/thank-you?code=${encodeURIComponent(data.referralCode)}`);
@@ -61,6 +69,10 @@ export default function ContactForm() {
       queryClient.invalidateQueries({ queryKey: ["/api/contact"] });
     },
     onError: (error: any) => {
+      analytics.trackFormSubmission('contact', false, {
+        error: error.message
+      });
+      
       toast({
         title: "Error",
         description: error.message || "Failed to send message. Please try again.",
