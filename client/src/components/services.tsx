@@ -24,10 +24,10 @@ function ServiceCard({ title, bullets, onHover, onLeave }: {
 
 export default function Services() {
   const serviceImages = useMemo(() => [
-    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=60",
-    "https://images.unsplash.com/photo-1526312426976-593c2b999c83?auto=format&fit=crop&w=1920&q=60",
-    "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1920&q=60",
-    "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1920&q=60"
+    "/attached_assets/111_1758811768779.jpg",
+    "/attached_assets/222_1758811768778.jpg",
+    "/attached_assets/333_1758811768778.jpg",
+    "/attached_assets/444_1758811768777.jpg"
   ], []);
 
   const [serviceBgIdx, setServiceBgIdx] = useState(0);

@@ -58,7 +58,7 @@ export default function ThankYou() {
           <div className="mt-6 mx-auto max-w-xl aspect-[16/9] rounded-3xl overflow-hidden border border-blue-100 shadow-sm">
             <OptimizedImage 
               loading="lazy" 
-              src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?auto=format&fit=crop&w=1920&q=60" 
+              src="/attached_assets/222_1758811768778.jpg" 
               alt="Vending machine being delivered into a bright, modern indoor space" 
               className="w-full h-full object-cover" 
               width={800}

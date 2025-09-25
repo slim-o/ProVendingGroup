@@ -8,21 +8,21 @@ export default function Hero() {
         key: "digital-vending", 
         title: "Fully Digital Vending", 
         subtitle: "Modern UI and fast payments", 
-        src: "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+        src: "/attached_assets/111_1758811768779.jpg",
         caption: "Customers use our cashless vending in a clean, upbeat space." 
       },
       { 
         key: "micro-market", 
         title: "Micro Markets", 
         subtitle: "Always-on convenience for teams", 
-        src: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+        src: "/attached_assets/444_1758811768777.jpg",
         caption: "Shoppers use a seamless, self-serve micro market." 
       },
       { 
         key: "smart-fridge", 
         title: "Smart Fridges", 
         subtitle: "Chilled meals and drinks on the go", 
-        src: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+        src: "/attached_assets/333_1758811768778.jpg",
         caption: "A customer takes a refrigerated meal from a connected smart fridge." 
       },
     ],

@@ -51,7 +51,7 @@ export default function About() {
           <div className="aspect-video rounded-3xl overflow-hidden border border-blue-100 shadow-lg relative">
             <OptimizedImage
               loading="lazy"
-              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              src="/attached_assets/555_1758811768777.jpg"
               alt="Modern office break room with smart vending solutions"
               className="w-full h-full object-cover"
               style={{ objectPosition: 'center 40%' }}
