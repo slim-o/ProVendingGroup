@@ -25,10 +25,10 @@ export default function App() {
 
   // Services background slideshow
   const serviceImages = useMemo(() => [
-    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=60",
-    "https://images.unsplash.com/photo-1526312426976-593c2b999c83?auto=format&fit=crop&w=1920&q=60",
-    "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1920&q=60",
-    "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1920&q=60"
+    "https://cdn.discordapp.com/attachments/1385614363389464596/1420767210447573042/image.jpg?ex=68d69813&is=68d54693&hm=fda678f59af8341513fb8dbeb197603ff55bc4c157e0887c3c16f242efe31784&",
+    "https://cdn.discordapp.com/attachments/1385614363389464596/1420767210447573042/image.jpg?ex=68d69813&is=68d54693&hm=fda678f59af8341513fb8dbeb197603ff55bc4c157e0887c3c16f242efe31784&",
+    "https://cdn.discordapp.com/attachments/1385614363389464596/1420767210447573042/image.jpg?ex=68d69813&is=68d54693&hm=fda678f59af8341513fb8dbeb197603ff55bc4c157e0887c3c16f242efe31784&",
+    "https://cdn.discordapp.com/attachments/1385614363389464596/1420767210447573042/image.jpg?ex=68d69813&is=68d54693&hm=fda678f59af8341513fb8dbeb197603ff55bc4c157e0887c3c16f242efe31784&"
   ], []);
   const [serviceBgIdx, setServiceBgIdx] = useState(0);
   const [isServiceHover, setIsServiceHover] = useState(false);
@@ -240,7 +240,7 @@ export default function App() {
               <img
                 loading="lazy"
                 src="sandbox:/mnt/data/Screenshot 2025-09-04 093624.png"
-                onError={(e)=>{(e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1558402681-459490272726?auto=format&fit=crop&w=1920&q=60';}}
+                onError={(e)=>{(e.currentTarget as HTMLImageElement).src = 'https://cdn.discordapp.com/attachments/1385614363389464596/1420767211165057094/image.jpg?ex=68d69813&is=68d54693&hm=364d5d66e8355aaf4aca815da5cd6d9863bd1c30ca0668b78c68490dfe92bea6&auto=format&fit=crop&w=1920&q=60';}}
                 alt="Modern PVG install with smart fridges and kiosk"
                 className="w-full h-full object-cover"
                 style={{ objectPosition: 'center 40%' }}
